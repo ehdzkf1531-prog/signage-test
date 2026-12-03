@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signage Video Test</title>
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: sans-serif; }
+video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+#info { position: absolute; left: 2vw; bottom: 2vh; color: #fff; font-size: 3vh; background: rgba(0,0,0,0.6); padding: 0.6vh 1.2vw; border-radius: 6px; }
+</style>
+</head>
+<body>
+<video id="v" autoplay muted loop playsinline>
+<source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_1MB.mp4" type="video/mp4">
+<source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+</video>
+<div id="info">웹URL 송출 테스트 · <span id="clock"></span></div>
+<script>
+function tick(){ var d=new Date(); function p(n){return (n<10?"0":"")+n;} document.getElementById("clock").textContent = d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds()); }
+tick(); setInterval(tick, 1000);
+var v = document.getElementById("v");
+v.addEventListener("ended", function(){ v.currentTime = 0; v.play(); });
+setTimeout(function(){ if (v.paused) { try { v.play(); } catch(e){} } }, 2000);
+</script>
+</body>
+</html>
