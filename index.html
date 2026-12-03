@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>YouTube Signage</title>
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<!-- 영상 변경: 주소 뒤에 ?v=영상ID 를 붙이거나 아래 VIDEO_ID 값을 수정 -->
+<iframe id="yt" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<script>
+var VIDEO_ID = "ZqfOQaUg74s";
+try { var p = new URLSearchParams(location.search).get("v"); if (p) VIDEO_ID = p; } catch (e) {}
+document.getElementById("yt").src = "https://www.youtube.com/embed/" + VIDEO_ID + "?autoplay=1&mute=1&loop=1&playlist=" + VIDEO_ID + "&controls=0&rel=0&playsinline=1";
+</script>
+</body>
+</html>
